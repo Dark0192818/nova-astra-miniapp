@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0616">
+<title>NOVA ASTRA</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#090512;--panel:rgba(28,16,48,.82);--line:rgba(196,126,255,.28);--violet:#a855f7;--pink:#ed69d7;--gold:#ffd978;--text:#fff8ff;--muted:#c9b8d9}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% -10%,#49206d 0,transparent 42%),radial-gradient(circle at 90% 45%,#32134c 0,transparent 28%),linear-gradient(160deg,#10091e,#080510 65%,#160923);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 72% 24%,#f3baff 99%,transparent),radial-gradient(1px 1px at 42% 72%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 82%,#fff 99%,transparent);background-size:190px 190px;animation:stars 18s linear infinite}
+@keyframes stars{to{background-position:190px 380px}}
+.wrap{max-width:560px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px}.sigil{width:43px;height:43px;border:1px solid #d88aff;border-radius:15px;display:grid;place-items:center;color:#ffd9ff;font-size:23px;box-shadow:0 0 22px #a855f766,inset 0 0 15px #a855f733;background:#27123c}.brand b{letter-spacing:2px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.5px;margin-top:3px}.status{font-size:11px;color:#e5c7ff;border:1px solid var(--line);padding:8px 11px;border-radius:99px;background:#1a1028}
+.hero{position:relative;overflow:hidden;border:1px solid #c17aff66;border-radius:25px;padding:24px 20px 22px;background:linear-gradient(135deg,#3a175aee,#180d2bed 55%,#35123fee);box-shadow:0 15px 50px #0008,0 0 35px #9b42db22,inset 0 1px #fff3}
+.hero:after{content:"✦";position:absolute;right:19px;top:15px;font-size:80px;color:#efbaff22;transform:rotate(15deg)}.eyebrow{font-size:10px;letter-spacing:3px;color:#e6b9ff}.hero h1{font-family:Georgia,serif;font-size:34px;letter-spacing:2px;margin:9px 0 5px;text-shadow:0 0 20px #db83ff}.hero p{margin:0;color:#e1cce9;font-size:13px;max-width:280px;line-height:1.5}.hero .moon{position:absolute;right:25px;bottom:15px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2ff,#d48bff 22%,#7834a9 55%,#29113f 72%);box-shadow:0 0 35px #cf77ff88;opacity:.9}.moon:after{content:"";position:absolute;inset:13px -12px 0 38px;border-radius:50%;background:#29113f}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 3px 12px}.section-head h2{font-size:15px;letter-spacing:1px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{min-height:112px;text-align:left;border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(145deg,#28143ce8,#160e25e8);color:var(--text);box-shadow:inset 0 1px #fff1;cursor:pointer;transition:.2s}.tile:active{transform:scale(.97);border-color:#e7a4ff}.tile .ico{font-size:23px;display:block;margin-bottom:12px;filter:drop-shadow(0 0 8px #d66cff)}.tile b{font-size:13px;display:block}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.panel{border:1px solid var(--line);border-radius:20px;padding:17px;background:var(--panel);box-shadow:0 12px 35px #0005,inset 0 1px #fff1;backdrop-filter:blur(14px)}
+.row{display:flex;align-items:center;gap:13px}.avatar{width:66px;height:66px;border-radius:50%;border:2px solid #d58bff;padding:3px;background:linear-gradient(135deg,#f3b7ff,#6d35aa);box-shadow:0 0 22px #bd64ff66}.avatar div{height:100%;border-radius:50%;display:grid;place-items:center;background:#29143d;font-size:24px}.nick{font-weight:700;font-size:17px}.muted{color:var(--muted);font-size:12px;margin-top:4px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stat{padding:12px 7px;text-align:center;border-radius:13px;background:#ffffff08;border:1px solid #c78aff22}.stat b{display:block;color:#ffe1ff;font-size:16px}.stat small{font-size:9px;color:var(--muted)}
+.info{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:12px}.info:last-child{border:0}.info span{color:var(--muted)}
+.btn{width:100%;border:1px solid #d28aff77;border-radius:14px;padding:14px;background:linear-gradient(100deg,#853fc0,#bd4fba);color:white;font-weight:700;font-size:13px;margin-top:13px;box-shadow:0 7px 22px #9c3ac944;cursor:pointer}.ghost{background:#ffffff09;border-color:var(--line);box-shadow:none}
+.screen{display:none;animation:appear .28s ease}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0b0714eF;border-top:1px solid #b66bdf33;backdrop-filter:blur(18px);display:flex;justify-content:center}.navin{width:min(560px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.nav button{border:0;border-radius:13px;background:transparent;color:#a994ba;padding:9px 2px;font-size:10px}.nav button.active{background:#873cb544;color:#fff}.nav i{font-style:normal;display:block;font-size:19px;margin-bottom:3px}
+.back{border:0;background:transparent;color:#e9c9ff;padding:8px 0;margin-bottom:10px;font-size:12px}.note{font-size:11px;color:#bba8ca;line-height:1.5;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="sigil">✦</div><div><b>NOVA ASTRA</b><small>PERSONAL COMMAND CENTER</small></div></div><div class="status">✧ ONLINE</div></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><div class="eyebrow">WELCOME TO YOUR UNIVERSE</div><h1>NOVA ASTRA</h1><p>Твоё пространство для игры, общения и управления сообществом.</p><div class="moon"></div></div>
+<div class="section-head"><h2>ЦЕНТР УПРАВЛЕНИЯ</h2><span>главная панель</span></div>
+<div class="grid">
+<button class="tile" onclick="show('profile')"><span class="ico">♙</span><b>Мой профиль</b><small>Игровая анкета и данные</small></button>
+<button class="tile" onclick="show('rank')"><span class="ico">♛</span><b>Мой ранг</b><small>Звание и достижения</small></button>
+<button class="tile" onclick="show('community')"><span class="ico">✧</span><b>Сообщество</b><small>Чаты и связи</small></button>
+<button class="tile" onclick="show('commands')"><span class="ico">⌘</span><b>Команды</b><small>Возможности бота</small></button>
+</div>
+<div class="section-head"><h2>ВАШ СТАТУС</h2><span>профиль игрока</span></div>
+<div class="panel"><div class="row"><div class="avatar"><div>✦</div></div><div><div class="nick" id="homeName">Игрок NOVA ASTRA</div><div class="muted">Анкета · данные будут подключены к боту</div></div></div></div>
+</section>
+<section id="profile" class="screen"><button class="back" onclick="show('home')">← На главную</button><div class="section-head"><h2>ПРОФИЛЬ ИГРОКА</h2><span>PLAYER IDENTITY</span></div><div class="panel"><div class="row"><div class="avatar"><div>✦</div></div><div><div class="nick" id="profileName">Игрок NOVA ASTRA</div><div class="muted">Mobile Legends: Bang Bang</div></div></div><div class="stats"><div class="stat"><b>—</b><small>МАТЧИ</small></div><div class="stat"><b>—</b><small>ЛАЙКИ</small></div><div class="stat"><b>—</b><small>ЗВЁЗДЫ</small></div></div><div style="margin-top:13px"><div class="info"><span>Основной герой</span><b>Не указан</b></div><div class="info"><span>Роль</span><b>Не указана</b></div><div class="info"><span>Ранг</span><b>Не указан</b></div><div class="info"><span>MLBB ID</span><b>Не указан</b></div><div class="info"><span>Сервер</span><b>Не указан</b></div></div><button class="btn" onclick="telegramAlert()">РЕДАКТИРОВАТЬ ПРОФИЛЬ</button><p class="note">Это демонстрационный экран. Подключение реальных данных профиля и редактирования будет следующим этапом.</p></div></section>
+<section id="rank" class="screen"><button class="back" onclick="show('home')">← На главную</button><div class="section-head"><h2>ЗАЛ РАНГОВ</h2><span>RANK SHOWCASE</span></div><div class="panel" style="text-align:center;padding:30px 18px"><div style="font-size:76px;color:#ffd978;text-shadow:0 0 35px #e6a638">♛</div><h2 style="font-family:Georgia,serif;letter-spacing:2px">ТВОЯ ЛИГА</h2><p class="muted">Ранг и звёзды появятся после подключения профиля бота.</p></div></section>
+<section id="community" class="screen"><button class="back" onclick="show('home')">← На главную</button><div class="section-head"><h2>СООБЩЕСТВО</h2><span>COMMUNITY</span></div><div class="panel"><div class="info"><b>Чаты и общение</b><span>Будет подключено</span></div><div class="info"><b>Связи групп</b><span>Будет подключено</span></div><p class="note">Здесь появятся переходы к игровым чатам и инструментам сообщества.</p></div></section>
+<section id="commands" class="screen"><button class="back" onclick="show('home')">← На главную</button><div class="section-head"><h2>КОМАНДНЫЙ ЦЕНТР</h2><span>BOT COMMANDS</span></div><div class="panel"><div class="info"><b>Подбор пати</b><span>Лобби</span></div><div class="info"><b>Набор игроков</b><span>Рекрутинг</span></div><div class="info"><b>Модерация</b><span>Администрирование</span></div><div class="info"><b>Игровой профиль</b><span>Анкета</span></div><p class="note">Существующие команды бота не удаляются. Их подключим к этому интерфейсу отдельно.</p></div></section>
+</main>
+</div>
+<nav class="nav"><div class="navin"><button class="active" data-page="home" onclick="show('home')"><i>⌂</i>Главная</button><button data-page="profile" onclick="show('profile')"><i>♙</i>Профиль</button><button data-page="rank" onclick="show('rank')"><i>♛</i>Ранг</button><button data-page="community" onclick="show('community')"><i>✧</i>Связи</button></div></nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#10091e');tg.setBackgroundColor('#090512')}catch(e){}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function telegramAlert(){if(tg?.showAlert)tg.showAlert('Редактирование подключим после интеграции с ботом.');else alert('Редактирование подключим после интеграции с ботом.')}
+if(tg?.initDataUnsafe?.user){const u=tg.initDataUnsafe.user;const n=[u.first_name,u.last_name].filter(Boolean).join(' ')||u.username||'Игрок NOVA ASTRA';document.getElementById('homeName').textContent=n;document.getElementById('profileName').textContent=n;}
+</script>
+</body></html>
